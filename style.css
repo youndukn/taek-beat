@@ -103,7 +103,7 @@ h1 img{display:block;width:100%;filter:url(#alphaCleanup) drop-shadow(-1px 4px 2
 .secondary{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius-s);color:#fff}
 .secondary svg{width:.9em;height:.9em}
 @media(hover:hover){
-  .tool:hover,.mode:hover,.level:hover,.secondary:hover,.setting:hover{background-color:var(--surface-hover)}
+  .tool:hover,.mode:hover,.secondary:hover,.setting:hover{background-color:var(--surface-hover)}
   .primary:hover{filter:drop-shadow(0 .14em 0 #aa5d02) drop-shadow(0 .26em .55em #0006) brightness(1.085);transform:scale(1.032)}
   .link:hover,.belt:hover{color:var(--gold)}
   .primary:active{transform:scale(.965)}
@@ -174,7 +174,7 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
 #panel p{color:var(--mist);line-height:1.48}
 #panel .link{align-self:center;font-size:.95rem}
 #panel .caption{color:var(--mist);font-size:.88rem}
-.level .locked{color:var(--mist);font-size:1.1rem;margin-left:auto;justify-self:end}
+.level .locked{color:var(--mist);font-size:1.1rem;margin-left:auto}
 .unlockBelts{display:flex;justify-content:center;gap:.7rem;padding:.4rem 0}
 .unlockBelts .knot{flex:0 1 3.4rem;min-width:0;width:3.4rem;height:2.3rem}
 .unlockList{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-weight:700}
@@ -196,7 +196,7 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
 .levelBelt{display:flex;flex-direction:column;align-items:center;gap:.18rem;font-size:.68rem;font-weight:800;letter-spacing:.06em}
 .levelBelt .knot{width:2.5rem;height:1.7rem;rotate:-5deg}
 .level strong,.mode strong{display:block;font:italic 800 1.4rem/1.1 Condensed,sans-serif;text-transform:uppercase;letter-spacing:.012em}
-.level small,.mode small{display:block;font-size:.84rem;margin-top:.25rem;color:var(--mist);text-transform:none;letter-spacing:.012em;font-weight:500;line-height:1.26}
+.mode small{display:block;font-size:.84rem;margin-top:.25rem;color:var(--mist);text-transform:none;letter-spacing:.012em;font-weight:500;line-height:1.26}
 .mode small{font-size:.95rem;line-height:1.36}
 .chosen{border-color:var(--selected-edge);background-color:var(--selected)}
 .chosen .levelBelt,.mode.chosen>svg:first-child{color:var(--gold)}
@@ -305,8 +305,6 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
   h2{font-size:2.14rem}
   .level{gap:.64em;padding:.59em .7em}
   .level strong{font-size:1.16em}
-  .level small{font-size:.78em}
-  .level .stars{font-size:.8em;gap:.06em}
   .lesson{display:block}
   .demo{height:clamp(146px,29vh,310px)}
   .teaching{margin-top:.8rem}
@@ -326,13 +324,12 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
   .total .stars{font-size:2rem}
   .mode{gap:.75rem;padding:.96rem .82rem}
 }
-@media(max-width:370px){.level .stars{font-size:.7em}.level{padding:.52rem}.levelList{gap:.4rem}.levelBelt .knot{width:2.2rem}.level strong{font-size:1.13rem}}
+@media(max-width:370px){.level{padding:.52rem}.levelList{gap:.4rem}.levelBelt .knot{width:2.2rem}.level strong{font-size:1.13rem}}
 @media(max-height:540px) and (orientation:landscape){
   #panel{--pad:1.1rem;--side:1.4rem;gap:.5rem}
   #panel>header{margin-bottom:.3rem}
   .level{gap:.5rem;padding:.52rem}
   .level strong{font-size:1.12em}
-  .level .stars{font-size:.86em}
   .setupInfo{gap:.36rem}
   #overlay[data-scene=setup] #panel{--pad:.72rem}
   #overlay[data-scene=setup] #panel header{margin:0}
@@ -596,36 +593,15 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
 }
 
 #overlay:is([data-scene=levels],[data-scene=random],[data-scene=results]) #panel{gap:.65rem}
-.playOptions,.resultsLinks{
+.resultsLinks{
   display:flex;align-items:center;justify-content:space-between;gap:.6rem
 }
-.difficulty{
-  display:flex;padding:.23em;background:var(--well);border:1px solid var(--edge);border-radius:var(--radius);gap:.18rem;
-  font-size:.9rem;line-height:1;font-weight:700
-}
-.difficulty button{
-  color:var(--mist);gap:.22rem;min-height:2.18rem;padding:.46rem .96rem;border-radius:var(--radius-s);white-space:nowrap
-}
-.difficulty button svg{width:1.04em;height:1.04em}
-.difficulty button[aria-pressed=true]{color:var(--ink);background:var(--gold);font-weight:800}
-.shuffleEntry{
-  display:flex;align-items:center;font:italic 800 1.18rem/1 Condensed,sans-serif;text-transform:uppercase;
-  color:var(--gold);padding:.64em .3em .64em .65em;gap:.38em
-}
-.shuffleEntry svg{width:1.09em;height:1.09em}
 #panel .levelList{
   flex-shrink:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
   grid-auto-rows:max-content;scrollbar-width:thin;padding:5px;margin:-5px
 }
 .levelList .level{padding-block:.47rem}
 .levelList .level.chosen strong{color:var(--gold)}
-.paceMark{margin-left:auto;width:1.36rem;height:1.36rem;border:1px solid #ffffff35;border-radius:50%}
-.chosen .paceMark{color:var(--ink);background:var(--gold);border-color:var(--gold)}
-.paceMark svg{width:78%;height:78%;stroke-width:3.2}
-@media(hover:hover){
-  .difficulty button[aria-pressed=false]:hover{background:#ffffff12}
-  .shuffleEntry:hover{color:var(--white)}
-}
 .comboRecap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.38rem;padding-bottom:.36rem}
 .comboRecap:has(>:last-child:nth-child(2)),.comboRecap:has(>:last-child:nth-child(4)){grid-template-columns:1fr 1fr}
 .comboStamp{display:inline-flex;align-items:center;justify-content:center;gap:.36rem;padding:.55rem .12rem;border:1px solid var(--edge);border-radius:var(--radius-s);background:var(--well);font-weight:700;font-size:.86rem}
@@ -637,19 +613,14 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
 .resultsLinks .link svg{color:var(--gold)}
 @media(max-aspect-ratio:9/10),(max-width:600px){
   #overlay:is([data-scene=levels],[data-scene=random],[data-scene=results]) #panel{gap:.64rem;--side:1.02rem}
-  .difficulty button{min-height:max(2.06rem,36px);padding:.35rem .61rem}
   .levelList .level{padding:.6rem .55rem;gap:.52rem}
-  .level small{font-size:.74rem}
   .levelBelt .knot{width:2.2rem}
   .comboStamp{font-size:.71rem;gap:.22rem}
   .comboRecap{gap:.3rem}
 }
 @media(max-width:365px){
-  .difficulty{font-size:.76rem}
-  .level small{font-size:.71rem}
   .levelList .level{gap:.42rem}
   .comboStamp{font-size:.66rem}
-  .shuffleEntry{font-size:1rem;padding-inline:.2rem}
 }
 @media(max-height:1000px) and (orientation:portrait){
   .levelList{gap:.4rem}
@@ -671,7 +642,6 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
   .levelList .level{padding-block:.17rem}
   .levelList .levelBelt{gap:.05rem}
   .levelList .levelBelt .knot{height:1.24rem}
-  .levelList .level small{margin-top:.1rem}
 }
 @media(max-height:608px) and (orientation:landscape){
   .levelList{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -679,9 +649,6 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
   .levelList{gap:.28rem}
   .levelList .levelBelt{gap:.05rem}
   .levelList .levelBelt .knot{height:1.3rem}
-  .levelList .level small{margin-top:.12rem}
-  .levelList .level small{font-size:.72rem}
-  .levelList .level .stars{font-size:.65rem}
   #overlay:is([data-scene=levels],[data-scene=random]) #panel .primary{min-height:2.7rem;font-size:1.4rem}
 }
 
@@ -767,7 +734,7 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
    thicken it. Break lines between words. */
 :lang(ko){word-break:keep-all}
 html:lang(ko) *{font-synthesis:none;letter-spacing:normal}
-html:lang(ko) :is(h2,.belt strong,.primary,.secondary,.level strong,.mode strong,.demo em,#judgment strong,#judgment span,#count span,#comboTitle,.trackLabel,.sequenceStep b,.shuffleEntry,#hardLabel){font-family:Condensed,Han,sans-serif}
+html:lang(ko) :is(h2,.belt strong,.primary,.secondary,.level strong,.mode strong,.demo em,#judgment strong,#judgment span,#count span,#comboTitle,.trackLabel,.sequenceStep b,#hardLabel){font-family:Condensed,Han,sans-serif}
 html:lang(ko) h2{font-size:2.2rem;line-height:1.12}
 html:lang(ko) #judgment strong{font-size:clamp(30px,5.6vh,104px);line-height:1.12}
 html:lang(ko) #count span{line-height:1.2}
@@ -777,10 +744,25 @@ html:lang(ko) .start{font-size:calc(var(--width) * .068)}
 .tv.pad #home .titleMenu::after{content:'Use your iPad to play'}
 .tv.pad:lang(ko) #home .titleMenu::after{content:'iPad로 조작하세요'}
 
+/* Each open belt offers both difficulties, each with its own stars. */
+.level{display:flex}
+.levelName{display:flex;align-items:center;justify-content:flex-start;flex:1;min-width:0;min-height:2.6rem;text-align:left}
+.pace{display:grid;gap:.24rem;place-content:center;justify-items:center;flex:none;width:4.7rem;min-height:2.6rem;border:1px solid var(--edge);border-radius:var(--radius-s);background:var(--well);color:var(--mist);font-size:.84rem;font-weight:700;line-height:1;white-space:nowrap}
+.pace .stars{margin:0;font-size:.74rem}
+.pace[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold);font-weight:800}
+.pace[aria-pressed=true] .stars{color:#0003}
+.pace[aria-pressed=true] .won{color:var(--ink);filter:none}
+.levelList .level{padding-right:.45rem;gap:.45rem}
+.levelName{gap:.7rem}
+@media(hover:hover){.pace[aria-pressed=false]:hover{background:#ffffff12}}
+@media(max-width:365px){.pace{width:3.9rem;font-size:.76rem}.pace .stars{font-size:.64rem}.levelName{gap:.4rem}}
+@media(max-height:608px){.levelName,.pace{min-height:2.3rem}.pace{gap:.14rem}}
+@media(max-height:425px){.levelName,.pace{min-height:2rem}}
+
 /* Form badges */
 .startRow{display:grid;gap:.3rem;justify-items:center}
-.startRow .primary{width:100%}
-@media(max-height:425px) and (orientation:landscape){.startRow{grid-template-columns:1fr auto;align-items:center;gap:1rem}.startRow:not(:has(.badgeLink)){grid-template-columns:1fr}}
+.startRow .primary,.startRow .moreLinks{width:100%}
+@media(max-height:425px) and (orientation:landscape){.startRow{grid-template-columns:1fr auto;align-items:center;gap:1rem}}
 .badgeLink{gap:.4rem}
 .badgeLink .medal{height:1.7rem}
 .moreLinks{display:flex;justify-content:space-evenly;gap:.6rem}
