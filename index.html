@@ -1,1 +1,104 @@
-<!doctype html><meta charset="utf-8"><title>Taek Beat</title><meta http-equiv="refresh" content="0;url=support.html"><a href="support.html">Taek Beat support</a>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#111318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Taek Beat · Taekwondo Rhythm Sparring</title>
+  <meta name="description" content="사부님의 공격을 박자에 맞춰 막아 보세요. 흰띠 무료 · Block on the beat. White belt is free.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Taek Beat · 태권도 리듬 대련">
+  <meta property="og:description" content="사부님의 공격을 박자에 맞춰 막아 보세요. 흰띠 무료 · Block on the beat. White belt is free.">
+  <meta property="og:url" content="https://taekbeat.reacted.app/">
+  <meta property="og:image" content="https://taekbeat.reacted.app/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>window.taekWeb={"appStore":""}</script>
+  <link rel="icon" href="art/icon.png">
+  <link rel="preload" as="image" href="art/dojo.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="bundle.js"></script>
+</head>
+<body>
+  <main id="game" data-scene="home">
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0"><defs>
+      <filter id="alphaCleanup"><feComponentTransfer><feFuncA type="linear" slope="1.16" intercept="-.1"/></feComponentTransfer></filter>
+    </defs></svg>
+    <div class="environment" aria-hidden="true">
+      <div class="dojang"></div>
+      <div class="shade"></div>
+      <canvas id="fighter"></canvas>
+      <div class="edge"></div>
+      <canvas id="effects"></canvas>
+    </div>
+    <section id="home" class="screen" aria-label="Taek Beat">
+      <nav class="homeNav">
+        <button id="belt" data-click="levels" class="belt" data-ko="레벨 고르기" aria-label="Choose level"></button>
+        <button id="badges" data-click="badges"></button>
+        <div class="tools">
+          <div id="macModes" role="group" data-ko="플레이 방법" aria-label="Play with" hidden>
+            <button data-click="touch" data-mode="touch" data-ko="키보드">Keyboard</button>
+            <button data-click="motion" data-mode="motion" data-ko="카메라">Camera</button>
+          </div>
+          <button id="tv" data-click="tv" class="tool tv" data-ko="TV로 플레이" aria-label="Play on TV" title="Play on TV"></button>
+          <button id="sound" data-click="sound" class="tool" aria-label="Mute sound"></button>
+          <button data-click="settings" data-icon="settings" class="tool" data-ko="설정" aria-label="Settings" title="Settings"></button>
+        </div>
+      </nav>
+      <div class="titleMenu">
+        <h1><img src="art/title.webp" alt="Taek Beat"></h1>
+        <p role="status" hidden id="loadError" data-ko="3D 화면을 시작하지 못했어요. 게임을 다시 열어 보세요.">3D graphics couldn’t start. Try reloading with WebGL 2 enabled.</p>
+        <button class="primary start" id="start" data-click="start" disabled data-ko="준비하고 있어요…">Getting ready…</button>
+        <div class="homeLinks">
+          <button class="link" data-click="controls" id="controls"></button>
+          <span></span>
+          <button class="link" data-click="random" data-ko="랜덤"><i data-icon="shuffle"></i>Random</button>
+          <span></span>
+          <button class="link" data-click="guide" data-ko="하는 방법"><i data-icon="help"></i>How to play</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="play" class="screen" hidden aria-label="Rhythm sparring" data-ko="리듬 대련">
+      <header class="hud">
+        <div class="score"><small data-ko="점수">Score</small><strong id="score">0000</strong><b id="hardLabel" hidden data-ko="어려움">Hard</b></div>
+        <div class="track">
+          <div class="trackLabel"><span id="roundTitle"></span><span id="numbers"></span></div>
+          <div id="progress"></div>
+        </div>
+        <div class="tools">
+          <time id="timer"></time>
+          <button data-click="pause" class="tool" data-icon="pause" data-ko="멈추기" aria-label="Pause"></button>
+        </div>
+      </header>
+      <div id="streak" hidden></div>
+      <aside id="combo" hidden aria-label="Poomsae combo" data-ko="품새 콤보">
+        <div class="sequenceHeader">
+          <small id="comboForm" lang="ko"></small>
+          <strong id="comboTitle" aria-live="polite"></strong>
+        </div>
+        <ol id="comboSteps"></ol>
+      </aside>
+      <div id="telegraph" hidden></div>
+      <div id="cue" aria-live="polite" hidden></div>
+      <div id="target" hidden>
+        <div class="shrinking"></div>
+        <div class="bullseye"><i></i></div>
+      </div>
+      <div id="count" hidden></div>
+      <div id="judgment" aria-live="polite" hidden></div>
+      <div id="hint" hidden></div>
+      <div id="missed" hidden></div>
+      <div id="pads"></div>
+      <div id="player" hidden>
+        <canvas id="mirror"></canvas>
+        <div id="trackingLabel"></div>
+      </div>
+    </section>
+
+    <section id="overlay" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="heading">
+      <div id="panel"></div>
+    </section>
+  </main>
+</body>
+</html>
