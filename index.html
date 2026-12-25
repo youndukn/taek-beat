@@ -34,14 +34,13 @@
     <section id="home" class="screen" aria-label="Taek Beat">
       <nav class="homeNav">
         <button id="belt" data-click="levels" class="belt" data-ko="레벨 고르기" aria-label="Choose level"></button>
-        <button id="badges" data-click="badges"></button>
         <div class="tools">
           <div id="macModes" role="group" data-ko="플레이 방법" aria-label="Play with" hidden>
             <button data-click="touch" data-mode="touch" data-ko="키보드">Keyboard</button>
             <button data-click="motion" data-mode="motion" data-ko="카메라">Camera</button>
           </div>
-          <button id="tv" data-click="tv" class="tool tv" data-ko="TV로 플레이" aria-label="Play on TV" title="Play on TV"></button>
-          <button id="sound" data-click="sound" class="tool" aria-label="Mute sound"></button>
+          <span id="tv" class="tool tv" hidden></span>
+          <button id="share" data-click="share" class="tool label" data-ko="친구에게 공유하기" aria-label="Share with a friend" title="Share with a friend"></button>
           <button data-click="settings" data-icon="settings" class="tool" data-ko="설정" aria-label="Settings" title="Settings"></button>
         </div>
       </nav>
@@ -51,8 +50,6 @@
         <button class="primary start" id="start" data-click="start" disabled data-ko="준비하고 있어요…">Getting ready…</button>
         <div class="homeLinks">
           <button class="link" data-click="controls" id="controls"></button>
-          <span></span>
-          <button class="link" data-click="random" data-ko="랜덤"><i data-icon="shuffle"></i>Random</button>
           <span></span>
           <button class="link" data-click="guide" data-ko="하는 방법"><i data-icon="help"></i>How to play</button>
         </div>

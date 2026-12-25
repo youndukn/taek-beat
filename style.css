@@ -66,8 +66,8 @@ small{display:block;font-weight:800;text-transform:uppercase;font-size:.75em;let
 .tools{display:flex;gap:calc(var(--tool)*.22);align-items:center}
 .tool{height:var(--tool);width:var(--tool);flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#0f1217c9;box-shadow:0 .12em .8em #03020226}
 .tool svg{height:46%;width:46%}
-.tool.tv{width:auto;border-radius:999px;padding:0 calc(var(--tool)*.38);font-size:clamp(15px,2vh,32px);font-weight:700;gap:.55em;white-space:nowrap}
-.tool.tv svg{width:1.38em}
+.tool:is(.tv,.label){width:auto;border-radius:999px;padding:0 calc(var(--tool)*.38);font-size:clamp(15px,2vh,32px);font-weight:700;gap:.55em;white-space:nowrap}
+.tool:is(.tv,.label) svg{width:1.38em}
 .tool.tv:has(span:empty){display:none}
 #macModes{position:absolute;left:50%;translate:-50% 0;display:flex;align-items:stretch;height:var(--tool);border:1px solid #fff4;border-radius:99px;padding:4px;background:#090b10c4}
 #macModes button{padding:0 .92em;border-radius:99px;gap:.5em;color:var(--mist);font-weight:700;font-size:clamp(15px,2vh,32px)}
@@ -688,7 +688,6 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
 .belt small{white-space:nowrap}
 .homeLinks{gap:.8em}
 .homeLinks .link{gap:.36em;white-space:nowrap}
-.homeLinks [data-click=random] i{color:var(--gold)}
 #panel .resultsLinks{gap:.6rem;justify-content:space-evenly}
 #panel .resultsLinks .link{font-size:.91rem;gap:.32em;white-space:nowrap}
 .rhythmDemo>svg{width:2.1em;color:var(--gold)}
@@ -778,9 +777,14 @@ html:lang(ko) .start{font-size:calc(var(--width) * .068)}
 .tv.pad #home .titleMenu::after{content:'Use your iPad to play'}
 .tv.pad:lang(ko) #home .titleMenu::after{content:'iPad로 조작하세요'}
 
-/* Form badges. The home shelf hangs below the belt. */
-#badges{position:absolute;top:100%;left:0;display:flex;gap:.4rem;padding:.55rem .5rem .5rem .2rem;border:0;background:none;filter:drop-shadow(0 .15rem .3rem #000a)}
-#badges .medal{height:clamp(38px,2.7rem,64px)}
+/* Form badges */
+.startRow{display:grid;gap:.3rem;justify-items:center}
+.startRow .primary{width:100%}
+@media(max-height:425px) and (orientation:landscape){.startRow{grid-template-columns:1fr auto;align-items:center;gap:1rem}.startRow:not(:has(.badgeLink)){grid-template-columns:1fr}}
+.badgeLink{gap:.4rem}
+.badgeLink .medal{height:1.7rem}
+.moreLinks{display:flex;justify-content:space-evenly;gap:.6rem}
+.moreLinks .link{white-space:nowrap}
 .medal{display:block;width:auto;flex:none}
 .badgeList{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
 .badgeList li{display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;border-radius:var(--radius-s);background:var(--surface);text-align:left}
@@ -840,3 +844,8 @@ html:lang(ko) .badgeList strong{font-family:Condensed,Han,sans-serif;font-style:
   #overlay[data-scene=tv] .steps{gap:.6rem}
 }
 @media(max-aspect-ratio:9/10) and (min-width:600px){.setupClip video{max-height:40vh}}
+@media(max-width:374px){
+  .tool.label{width:var(--tool);padding:0}
+  .tool.label span{display:none}
+  .tool.label svg{width:46%}
+}
