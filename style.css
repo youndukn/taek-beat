@@ -103,7 +103,7 @@ h1 img{display:block;width:100%;filter:url(#alphaCleanup) drop-shadow(-1px 4px 2
 .secondary{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius-s);color:#fff}
 .secondary svg{width:.9em;height:.9em}
 @media(hover:hover){
-  .tool:hover,.mode:hover,.secondary:hover,.setting:hover{background-color:var(--surface-hover)}
+  .tool:hover,.mode:hover,.level:hover,.secondary:hover,.setting:hover{background-color:var(--surface-hover)}
   .primary:hover{filter:drop-shadow(0 .14em 0 #aa5d02) drop-shadow(0 .26em .55em #0006) brightness(1.085);transform:scale(1.032)}
   .link:hover,.belt:hover{color:var(--gold)}
   .primary:active{transform:scale(.965)}
@@ -581,13 +581,12 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
   #comboForm{font-size:.7rem}
 }
 
-/* The belt sets the rhythm. Hard keeps that rhythm and removes advance cues. */
-[data-hints=movement][data-mode=motion] #pads,[data-hints=rings] #target .bullseye i,
-[data-hints=movement] #pads button i,[data-hints=rings] #pads button i{display:none}
-[data-hints=movement][data-mode=touch] #pads button{background:#11141f44;border-color:#fffcf24d}
-#hardLabel{font:italic 900 1rem/1 Condensed;color:#161617;padding:.21em .52em;background:var(--gold);text-transform:uppercase;rotate:-3deg}
+/* Each belt takes one cue away. See cues in game.ts. */
+[data-cues]:not([data-cues~=target])[data-mode=motion] #pads,[data-cues]:not([data-cues~=ring]) #target .shrinking,
+[data-cues]:not([data-cues~=name]) .sequenceStep em,
+[data-cues]:not([data-cues~=arrow]) :is(#target .bullseye,#pads button) i{display:none}
+[data-cues]:not([data-cues~=target])[data-mode=touch] #pads button{background:#11141f44;border-color:#fffcf24d}
 @media(max-aspect-ratio:9/10){
-  #hardLabel{position:absolute;top:.04em;left:3.8em;font-size:.71rem;padding:.09em .32em}
   .trackLabel #roundTitle{max-width:73%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
   .belt small{font-size:.62rem;letter-spacing:.082em}
 }
@@ -734,30 +733,21 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
    thicken it. Break lines between words. */
 :lang(ko){word-break:keep-all}
 html:lang(ko) *{font-synthesis:none;letter-spacing:normal}
-html:lang(ko) :is(h2,.belt strong,.primary,.secondary,.level strong,.mode strong,.demo em,#judgment strong,#judgment span,#count span,#comboTitle,.trackLabel,.sequenceStep b,#hardLabel){font-family:Condensed,Han,sans-serif}
+html:lang(ko) :is(h2,.belt strong,.primary,.secondary,.level strong,.mode strong,.demo em,#judgment strong,#judgment span,#count span,#comboTitle,.trackLabel,.sequenceStep b){font-family:Condensed,Han,sans-serif}
 html:lang(ko) h2{font-size:2.2rem;line-height:1.12}
 html:lang(ko) #judgment strong{font-size:clamp(30px,5.6vh,104px);line-height:1.12}
 html:lang(ko) #count span{line-height:1.2}
+#count span svg{height:1.5em;width:1.5em;margin:-.3em .35em -.3em 0;vertical-align:middle;color:var(--gold)}
 html:lang(ko) .primary,html:lang(ko) .secondary{font-size:1.3rem}
 html:lang(ko) .start{font-size:calc(var(--width) * .068)}
 .tv:lang(ko) #home .titleMenu::after{content:'iPhone으로 조작하세요'}
 .tv.pad #home .titleMenu::after{content:'Use your iPad to play'}
 .tv.pad:lang(ko) #home .titleMenu::after{content:'iPad로 조작하세요'}
 
-/* Each open belt offers both difficulties, each with its own stars. */
-.level{display:flex}
-.levelName{display:flex;align-items:center;justify-content:flex-start;flex:1;min-width:0;min-height:2.6rem;text-align:left}
-.pace{display:grid;gap:.24rem;place-content:center;justify-items:center;flex:none;width:4.7rem;min-height:2.6rem;border:1px solid var(--edge);border-radius:var(--radius-s);background:var(--well);color:var(--mist);font-size:.84rem;font-weight:700;line-height:1;white-space:nowrap}
-.pace .stars{margin:0;font-size:.74rem}
-.pace[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold);font-weight:800}
-.pace[aria-pressed=true] .stars{color:#0003}
-.pace[aria-pressed=true] .won{color:var(--ink);filter:none}
-.levelList .level{padding-right:.45rem;gap:.45rem}
-.levelName{gap:.7rem}
-@media(hover:hover){.pace[aria-pressed=false]:hover{background:#ffffff12}}
-@media(max-width:365px){.pace{width:3.9rem;font-size:.76rem}.pace .stars{font-size:.64rem}.levelName{gap:.4rem}}
-@media(max-height:608px){.levelName,.pace{min-height:2.3rem}.pace{gap:.14rem}}
-@media(max-height:425px){.levelName,.pace{min-height:2rem}}
+/* A belt row: its knot and number, its name, and its stars or a lock. */
+.level{display:flex;min-height:2.6rem}
+@media(max-height:608px){.level{min-height:2.3rem}}
+@media(max-height:425px){.level{min-height:2rem}}
 
 /* Form badges */
 .startRow{display:grid;gap:.3rem;justify-items:center}
@@ -818,9 +808,9 @@ html:lang(ko) .badgeList strong{font-family:Condensed,Han,sans-serif;font-style:
   .badgeList li{flex-wrap:wrap;gap:.4rem .6rem}
   .badgeList div{order:3;flex-basis:100%}
 }
-@media(max-height:425px) and (orientation:landscape){.setupClip video{max-height:51vh}}
+@media(max-height:425px) and (orientation:landscape){.setupClip video{max-height:39vh}}
 @media(max-height:610px) and (orientation:portrait){
-  .setupClip video{max-height:30vh}
+  .setupClip video{max-height:23vh}
   #overlay[data-scene=tv] .setupClip{gap:.7rem;font-size:.94rem}
   #overlay[data-scene=tv] .setupClip video{max-height:18vh}
   #overlay[data-scene=tv] .steps{gap:.6rem}
@@ -831,3 +821,5 @@ html:lang(ko) .badgeList strong{font-family:Condensed,Han,sans-serif;font-style:
   .tool.label span{display:none}
   .tool.label svg{width:46%}
 }
+@media(min-height:611px) and (max-height:710px) and (orientation:portrait){.setupClip video{max-height:36vh}}
+@media(max-height:360px) and (orientation:landscape){.setupClip video{max-height:29vh}}
