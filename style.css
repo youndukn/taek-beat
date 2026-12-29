@@ -654,6 +654,9 @@ h2{font:italic 900 2.62rem/.98 Condensed,sans-serif;letter-spacing:-.01em;margin
 .belt small{white-space:nowrap}
 .homeLinks{gap:.8em}
 .homeLinks .link{gap:.36em;white-space:nowrap}
+/* The website shows this on an iPhone or iPad. */
+.getApp{color:var(--gold);font-size:clamp(13px,min(3.9vw,2.1vh),23px);white-space:nowrap}
+@media(max-height:320px){.getApp{display:none}}
 #panel .resultsLinks{gap:.6rem;justify-content:space-evenly}
 #panel .resultsLinks .link{font-size:.91rem;gap:.32em;white-space:nowrap}
 .rhythmDemo>svg{width:2.1em;color:var(--gold)}
